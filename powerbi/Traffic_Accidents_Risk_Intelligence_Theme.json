@@ -1,0 +1,26 @@
+{
+  "name": "Traffic Accidents Risk Intelligence",
+  "dataColors": ["#B76E79", "#A77B9B", "#D8A3AE", "#8F5E7C", "#7A284B", "#5B2333"],
+  "background": "#141116",
+  "foreground": "#F8F2F5",
+  "tableAccent": "#B76E79",
+  "good": "#ADC4AF",
+  "neutral": "#C49E86",
+  "bad": "#D99BA8",
+  "textClasses": {
+    "callout": {"fontFace": "Segoe UI Semibold", "color": "#F8F2F5"},
+    "title": {"fontFace": "Segoe UI Semibold", "color": "#F8F2F5"},
+    "header": {"fontFace": "Segoe UI", "color": "#F8F2F5"},
+    "label": {"fontFace": "Segoe UI", "color": "#B9AAB2"}
+  },
+  "visualStyles": {
+    "page": {"*": {
+      "background": [{"color": {"solid": {"color": "#141116"}}, "transparency": 0}],
+      "outspace": [{"color": {"solid": {"color": "#141116"}}, "transparency": 0}]
+    }},
+    "*": {"*": {
+      "background": [{"show": true, "color": {"solid": {"color": "#1C171D"}}, "transparency": 0}],
+      "title": [{"fontColor": {"solid": {"color": "#F8F2F5"}}, "fontFamily": "Segoe UI Semibold"}]
+    }}
+  }
+}

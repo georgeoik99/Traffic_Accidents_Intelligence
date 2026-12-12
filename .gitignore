@@ -1,0 +1,15 @@
+__pycache__/
+.pytest_cache/
+.venv/
+*.tmp
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+**/.pbi/unappliedChanges.json
+/.cache/
+/_Archive/
+
+/data/processed/nyc_collisions_enriched.csv
+
+/data/
+
+/data/

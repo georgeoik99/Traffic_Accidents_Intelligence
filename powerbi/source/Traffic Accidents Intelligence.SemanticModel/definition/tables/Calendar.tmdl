@@ -1,0 +1,57 @@
+table 'Calendar'
+	dataCategory: Time
+
+	column 'Date'
+		dataType: dateTime
+		sourceColumn: Date
+		summarizeBy: none
+		isKey
+		formatString: yyyy-MM-dd
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Year'
+		dataType: int64
+		sourceColumn: Year
+		summarizeBy: none
+
+	column 'Year month'
+		dataType: string
+		sourceColumn: YearMonth
+		summarizeBy: none
+		sortByColumn: 'Year month number'
+
+	column 'Year month number'
+		dataType: int64
+		sourceColumn: YearMonthSort
+		summarizeBy: none
+		isHidden
+
+	column 'Month'
+		dataType: string
+		sourceColumn: Month
+		summarizeBy: none
+		sortByColumn: 'Month number'
+
+	column 'Month number'
+		dataType: int64
+		sourceColumn: MonthSort
+		summarizeBy: none
+		isHidden
+
+	column 'Day type'
+		dataType: string
+		sourceColumn: DayType
+		summarizeBy: none
+
+	partition 'Calendar' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ProcessedDataFolder & (if Text.EndsWith(ProcessedDataFolder, "\") then "" else "\") & "calendar.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Select = Table.SelectColumns(Headers, {"Date", "Year", "YearMonth", "YearMonthSort", "Month", "MonthSort", "DayType"}),
+				    Typed = Table.TransformColumnTypes(Select, {{"Date", type datetime}, {"Year", Int64.Type}, {"YearMonth", type text}, {"YearMonthSort", Int64.Type}, {"Month", type text}, {"MonthSort", Int64.Type}, {"DayType", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

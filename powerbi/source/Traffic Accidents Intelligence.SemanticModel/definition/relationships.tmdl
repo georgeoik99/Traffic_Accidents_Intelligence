@@ -1,0 +1,3 @@
+relationship a3829757-2e5b-4c87-88ea-8290137c41bd
+	fromColumn: Collisions.'Crash date'
+	toColumn: Calendar.Date

@@ -1,0 +1,23 @@
+EVALUATE
+ROW (
+    "Crashes", [Total Accidents],
+    "Injured", [Persons Injured],
+    "Killed", [Persons Killed],
+    "Fatal crashes", [Fatal Accidents],
+    "Mappable crashes", [Mapped Accidents],
+    "Fatal crash share", FORMAT ( [Fatality Rate], "0.0000%", "en-US" ),
+    "Peak hour", [Peak Accident Hour],
+    "Casualties", [Total Casualties],
+    "Vulnerable casualties", [Vulnerable Road User Casualties],
+    "2022 crashes", CALCULATE ( [Total Accidents], 'Calendar'[Year] = 2022 ),
+    "Brooklyn crashes", CALCULATE ( [Total Accidents], Collisions[Borough] = "Brooklyn" ),
+    "Brooklyn 2022 crashes",
+        CALCULATE ( [Total Accidents], 'Calendar'[Year] = 2022, Collisions[Borough] = "Brooklyn" )
+)
+
+EVALUATE
+SUMMARIZECOLUMNS (
+    'Road Users'[Road user],
+    "Injuries", [Injuries by Road User],
+    "Deaths", [Deaths by Road User]
+)

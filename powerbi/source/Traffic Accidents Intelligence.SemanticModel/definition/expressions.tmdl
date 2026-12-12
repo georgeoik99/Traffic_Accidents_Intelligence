@@ -1,0 +1,2 @@
+expression ProcessedDataFolder = "C:\path\to\Traffic_Accidents_Intelligence\data\processed" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	annotation PBI_ResultType = Text

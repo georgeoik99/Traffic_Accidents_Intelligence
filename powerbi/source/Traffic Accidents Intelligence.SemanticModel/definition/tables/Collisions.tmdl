@@ -1,0 +1,333 @@
+table 'Collisions'
+
+	column 'Collision ID'
+		dataType: int64
+		sourceColumn: CollisionID
+		summarizeBy: none
+		isHidden
+
+	column 'Crash timestamp'
+		dataType: dateTime
+		sourceColumn: AccidentDateTime
+		summarizeBy: none
+		isHidden
+
+	column 'Crash date'
+		dataType: dateTime
+		sourceColumn: AccidentDate
+		summarizeBy: none
+		formatString: yyyy-MM-dd
+		isHidden
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Borough'
+		dataType: string
+		sourceColumn: Borough
+		summarizeBy: none
+
+	column 'Street'
+		dataType: string
+		sourceColumn: Street
+		summarizeBy: none
+
+	column 'Cross street'
+		dataType: string
+		sourceColumn: CrossStreet
+		summarizeBy: none
+
+	column 'Factor'
+		dataType: string
+		sourceColumn: Factor
+		summarizeBy: none
+
+	column 'Vehicle category'
+		dataType: string
+		sourceColumn: VehicleType
+		summarizeBy: none
+
+	column 'Latitude'
+		dataType: double
+		sourceColumn: Latitude
+		summarizeBy: none
+		dataCategory: Latitude
+		isHidden
+
+	column 'Longitude'
+		dataType: double
+		sourceColumn: Longitude
+		summarizeBy: none
+		dataCategory: Longitude
+		isHidden
+
+	column 'Grid latitude'
+		dataType: double
+		sourceColumn: GridLatitude
+		summarizeBy: none
+		dataCategory: Latitude
+		isHidden
+
+	column 'Grid longitude'
+		dataType: double
+		sourceColumn: GridLongitude
+		summarizeBy: none
+		dataCategory: Longitude
+		isHidden
+
+	column 'Grid cell'
+		dataType: string
+		sourceColumn: GridCell
+		summarizeBy: none
+		isHidden
+
+	column 'Hour number'
+		dataType: int64
+		sourceColumn: Hour
+		summarizeBy: none
+		isHidden
+
+	column 'Hour'
+		dataType: string
+		sourceColumn: HourLabel
+		summarizeBy: none
+		sortByColumn: 'Hour number'
+
+	column 'Weekday number'
+		dataType: int64
+		sourceColumn: DayOfWeekSort
+		summarizeBy: none
+		isHidden
+
+	column 'Weekday'
+		dataType: string
+		sourceColumn: DayOfWeek
+		summarizeBy: none
+		sortByColumn: 'Weekday number'
+
+	column 'Time band number'
+		dataType: int64
+		sourceColumn: TimeBandSort
+		summarizeBy: none
+		isHidden
+
+	column 'Time band'
+		dataType: string
+		sourceColumn: TimeBand
+		summarizeBy: none
+		sortByColumn: 'Time band number'
+
+	column 'Severity number'
+		dataType: int64
+		sourceColumn: SeveritySort
+		summarizeBy: none
+		isHidden
+
+	column 'Severity'
+		dataType: string
+		sourceColumn: Severity
+		summarizeBy: none
+		sortByColumn: 'Severity number'
+
+	column 'Source injuries'
+		dataType: int64
+		sourceColumn: ReportedInjuries
+		summarizeBy: none
+		isHidden
+
+	column 'Injury imputation flag'
+		dataType: int64
+		sourceColumn: InjuriesImputedFlag
+		summarizeBy: none
+		isHidden
+
+	column 'Injuries'
+		dataType: int64
+		sourceColumn: NonFatalInjuries
+		summarizeBy: none
+		isHidden
+
+	column 'Deaths'
+		dataType: int64
+		sourceColumn: PersonsKilled
+		summarizeBy: none
+		isHidden
+
+	column 'Casualties'
+		dataType: int64
+		sourceColumn: TotalCasualties
+		summarizeBy: none
+		isHidden
+
+	column 'Fatal crash flag'
+		dataType: int64
+		sourceColumn: FatalAccidentFlag
+		summarizeBy: none
+		isHidden
+
+	column 'Pedestrians injured'
+		dataType: int64
+		sourceColumn: PedestriansInjured
+		summarizeBy: none
+		isHidden
+
+	column 'Cyclists injured'
+		dataType: int64
+		sourceColumn: CyclistsInjured
+		summarizeBy: none
+		isHidden
+
+	column 'Motorists injured'
+		dataType: int64
+		sourceColumn: MotoristsInjured
+		summarizeBy: none
+		isHidden
+
+	column 'Unclassified injuries'
+		dataType: int64
+		sourceColumn: UnclassifiedInjuries
+		summarizeBy: none
+		isHidden
+
+	column 'Pedestrians killed'
+		dataType: int64
+		sourceColumn: PedestriansKilled
+		summarizeBy: none
+		isHidden
+
+	column 'Cyclists killed'
+		dataType: int64
+		sourceColumn: CyclistsKilled
+		summarizeBy: none
+		isHidden
+
+	column 'Motorists killed'
+		dataType: int64
+		sourceColumn: MotoristsKilled
+		summarizeBy: none
+		isHidden
+
+	column 'Unclassified deaths'
+		dataType: int64
+		sourceColumn: UnclassifiedDeaths
+		summarizeBy: none
+		isHidden
+
+	column 'Vulnerable road user outcome count'
+		dataType: int64
+		sourceColumn: VulnerableRoadUserCasualties
+		summarizeBy: none
+		isHidden
+
+	/// Reported collision records in the filter context.
+	measure 'Total Accidents' = COUNTROWS ( Collisions )
+		displayFolder: Crash counts
+		formatString: #,0
+
+	/// Reported nonfatal injuries. One missing headline total is recovered from reported road-user subtotals.
+	measure 'Persons Injured' = SUM ( Collisions[Injuries] )
+		displayFolder: Persons
+		formatString: #,0
+
+	measure 'Persons Killed' = SUM ( Collisions[Deaths] )
+		displayFolder: Persons
+		formatString: #,0
+
+	measure 'Total Casualties' = SUM ( Collisions[Casualties] )
+		displayFolder: Persons
+		formatString: #,0
+
+	measure 'Fatal Accidents' = SUM ( Collisions[Fatal crash flag] )
+		displayFolder: Crash counts
+		formatString: #,0
+
+	/// Share of reported crashes involving at least one death.
+	measure 'Fatality Rate' = DIVIDE ( [Fatal Accidents], [Total Accidents] )
+		displayFolder: Crash counts
+		formatString: 0.00%
+
+	/// Injured or killed pedestrians and cyclists.
+	measure 'Vulnerable Road User Casualties' = SUM ( Collisions[Vulnerable road user outcome count] )
+		displayFolder: Persons
+		formatString: #,0
+
+	/// Counts divided by selected calendar days in the observed period. No traffic exposure denominator.
+	measure 'Accidents per Calendar Day' = DIVIDE ( [Total Accidents], COUNTROWS ( 'Calendar' ) )
+		displayFolder: Time patterns
+		formatString: 0.0
+
+	measure 'Peak Accident Hour' =
+			VAR Hours =
+			    FILTER ( ADDCOLUMNS ( VALUES ( Collisions[Hour number] ), "@Crashes", [Total Accidents] ), [@Crashes] > 0 )
+			VAR Peak = TOPN ( 1, Hours, [@Crashes], DESC, Collisions[Hour number], ASC )
+			RETURN IF ( ISEMPTY ( Peak ), BLANK (), FORMAT ( MAXX ( Peak, Collisions[Hour number] ), "00" ) & ":00" )
+		displayFolder: Time patterns
+
+	/// Collisions with a valid coordinate pair assigned to a 0.005-degree cell.
+	measure 'Mapped Accidents' =
+			CALCULATE (
+			    [Total Accidents],
+			    KEEPFILTERS ( Collisions[Grid latitude] > 0 ),
+			    KEEPFILTERS ( Collisions[Grid longitude] < 0 )
+			)
+		displayFolder: Geography
+		formatString: #,0
+
+	measure 'Coordinate Coverage' = DIVIDE ( [Mapped Accidents], [Total Accidents] )
+		displayFolder: Geography
+		formatString: 0.0%
+
+	measure 'Map Longitude' = SELECTEDVALUE ( Collisions[Grid longitude] )
+		displayFolder: Geography
+		formatString: 0.000
+
+	measure 'Map Latitude' = SELECTEDVALUE ( Collisions[Grid latitude] )
+		displayFolder: Geography
+		formatString: 0.000
+
+	measure 'Street Rank' =
+			IF (
+			    ISINSCOPE ( Collisions[Street] ) && NOT ISBLANK ( SELECTEDVALUE ( Collisions[Street] ) ),
+			    RANKX (
+			        FILTER ( ALLSELECTED ( Collisions[Street] ), NOT ISBLANK ( Collisions[Street] ) ),
+			        [Total Accidents],, DESC, DENSE
+			    )
+			)
+		displayFolder: Geography
+		formatString: #,0
+
+	measure 'Injuries by Road User' =
+			SWITCH (
+			    SELECTEDVALUE ( 'Road Users'[Road user] ),
+			    "Pedestrians", SUM ( Collisions[Pedestrians injured] ),
+			    "Cyclists", SUM ( Collisions[Cyclists injured] ),
+			    "Motorists", SUM ( Collisions[Motorists injured] ),
+			    "Unclassified", SUM ( Collisions[Unclassified injuries] ),
+			    [Persons Injured]
+			)
+		displayFolder: Persons
+		formatString: #,0
+
+	measure 'Deaths by Road User' =
+			SWITCH (
+			    SELECTEDVALUE ( 'Road Users'[Road user] ),
+			    "Pedestrians", SUM ( Collisions[Pedestrians killed] ),
+			    "Cyclists", SUM ( Collisions[Cyclists killed] ),
+			    "Motorists", SUM ( Collisions[Motorists killed] ),
+			    "Unclassified", SUM ( Collisions[Unclassified deaths] ),
+			    [Persons Killed]
+			)
+		displayFolder: Persons
+		formatString: #,0
+
+	partition 'Collisions' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ProcessedDataFolder & (if Text.EndsWith(ProcessedDataFolder, "\") then "" else "\") & "nyc_collisions_enriched.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Select = Table.SelectColumns(Headers, {"CollisionID", "AccidentDateTime", "AccidentDate", "Borough", "Street", "CrossStreet", "Factor", "VehicleType", "Latitude", "Longitude", "GridLatitude", "GridLongitude", "GridCell", "Hour", "HourLabel", "DayOfWeekSort", "DayOfWeek", "TimeBandSort", "TimeBand", "SeveritySort", "Severity", "ReportedInjuries", "InjuriesImputedFlag", "NonFatalInjuries", "PersonsKilled", "TotalCasualties", "FatalAccidentFlag", "PedestriansInjured", "CyclistsInjured", "MotoristsInjured", "UnclassifiedInjuries", "PedestriansKilled", "CyclistsKilled", "MotoristsKilled", "UnclassifiedDeaths", "VulnerableRoadUserCasualties"}),
+				    Normalized = Table.ReplaceValue(Select, "", null, Replacer.ReplaceValue, {"Street", "CrossStreet", "VehicleType", "GridCell"}),
+				    Typed = Table.TransformColumnTypes(Normalized, {{"CollisionID", Int64.Type}, {"AccidentDateTime", type datetime}, {"AccidentDate", type datetime}, {"Borough", type text}, {"Street", type text}, {"CrossStreet", type text}, {"Factor", type text}, {"VehicleType", type text}, {"Latitude", type number}, {"Longitude", type number}, {"GridLatitude", type number}, {"GridLongitude", type number}, {"GridCell", type text}, {"Hour", Int64.Type}, {"HourLabel", type text}, {"DayOfWeekSort", Int64.Type}, {"DayOfWeek", type text}, {"TimeBandSort", Int64.Type}, {"TimeBand", type text}, {"SeveritySort", Int64.Type}, {"Severity", type text}, {"ReportedInjuries", Int64.Type}, {"InjuriesImputedFlag", Int64.Type}, {"NonFatalInjuries", Int64.Type}, {"PersonsKilled", Int64.Type}, {"TotalCasualties", Int64.Type}, {"FatalAccidentFlag", Int64.Type}, {"PedestriansInjured", Int64.Type}, {"CyclistsInjured", Int64.Type}, {"MotoristsInjured", Int64.Type}, {"UnclassifiedInjuries", Int64.Type}, {"PedestriansKilled", Int64.Type}, {"CyclistsKilled", Int64.Type}, {"MotoristsKilled", Int64.Type}, {"UnclassifiedDeaths", Int64.Type}, {"VulnerableRoadUserCasualties", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

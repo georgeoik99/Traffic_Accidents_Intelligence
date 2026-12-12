@@ -1,0 +1,20 @@
+table 'Road Users'
+
+	column 'Road user'
+		dataType: string
+		sourceColumn: RoadUser
+		summarizeBy: none
+		sortByColumn: 'Road user order'
+
+	column 'Road user order'
+		dataType: int64
+		sourceColumn: RoadUserOrder
+		summarizeBy: none
+		isHidden
+
+	partition 'Road Users' = m
+		mode: import
+		source =
+				#table(type table [RoadUser=text, RoadUserOrder=Int64.Type], {{"Pedestrians", 1}, {"Cyclists", 2}, {"Motorists", 3}, {"Unclassified", 4}})
+
+	annotation PBI_ResultType = Table
