@@ -4,7 +4,7 @@ An interactive Power BI report on police-reported NYC motor vehicle collisions f
 
 - [Open the portfolio PBIX](powerbi/Traffic%20Accidents%20Intelligence%20-%20Portfolio.pbix)
 - [Open the editable PBIP](powerbi/source/Traffic%20Accidents%20Intelligence.pbip)
-- [Read the dataset audit](data/processed/dataset_audit.json)
+- Dataset audit: generated locally at `data/processed/dataset_audit.json` by `python src/audit.py`.
 
 ## What the data shows
 
@@ -33,6 +33,24 @@ An interactive Power BI report on police-reported NYC motor vehicle collisions f
 | [Road Users, Causes & Severity](screenshots/04_Road_Users_Causes_and_Severity.jpg) | Injuries and deaths on separate scales, casualties by factor, reported vehicle categories, and crash severity |
 
 Use the Year and Borough slicers to narrow the report. The on-canvas page navigator changes pages. In Desktop edit mode, use Ctrl+click to activate navigation.
+
+## Dashboard previews
+
+### 1. Executive Overview
+
+![Executive Overview — Power BI dashboard](screenshots/01_Executive_Overview.jpg)
+
+### 2. Time & Risk Patterns
+
+![Time and Risk Patterns — Power BI dashboard](screenshots/02_Time_and_Risk_Patterns.jpg)
+
+### 3. Location & Hotspots
+
+![Location and Hotspots — Power BI dashboard](screenshots/03_Location_and_Hotspots.jpg)
+
+### 4. Road Users, Causes & Severity
+
+![Road Users, Causes and Severity — Power BI dashboard](screenshots/04_Road_Users_Causes_and_Severity.jpg)
 
 ## Dataset selection
 
@@ -70,6 +88,8 @@ NYC raw CSV → pandas/NumPy validation and enrichment
 
 ## Reproduce locally
 
+The raw and processed datasets and historical archive are not included in the public Git repository. Obtain the original source snapshots and place them in `data/raw/` using the filenames in the dataset selection table. The linked public source listings above may differ from the original snapshots; the snapshot reconciliation test requires the original NYC extract.
+
 From the project directory, with Python 3.11+ and the listed packages available:
 
 ```powershell
@@ -81,7 +101,7 @@ python src/validate_project.py --static-only
 python src/validate_project.py --fetch-schemas
 ```
 
-The last command downloads Microsoft’s public JSON schemas to the ignored `.cache/powerbi/validation/` directory. Subsequent schema checks can run without `--fetch-schemas` while the cache is present. The snapshot test also checks the shipped raw and enriched data independently with Python’s CSV reader.
+The last command downloads Microsoft’s public JSON schemas to the ignored `.cache/powerbi/validation/` directory. Subsequent schema checks can run without `--fetch-schemas` while the cache is present. The snapshot test also checks the local raw and enriched data independently with Python’s CSV reader.
 
 Open the PBIP under `powerbi/source/` in Power BI Desktop 2.160.1151.0 or a compatible later build. Before the first refresh, select **Home → Transform data → Edit parameters** and set **ProcessedDataFolder** to the absolute path of this checkout’s `data/processed` directory. Apply the change and refresh. The PBIP uses relative links to the report and semantic model. The portfolio PBIX opens with the imported data already loaded. Update the same parameter before refreshing the PBIX from a different checkout. [Microsoft Power BI Desktop projects](https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-overview)
 
@@ -105,10 +125,10 @@ The PBIR and TMDL are directly editable. From this checkout, `python src/build_r
 
 | Path | Contents |
 |---|---|
-| `data/raw/` | The two supplied source extracts |
-| `data/processed/` | NYC collision fact, contiguous calendar, and independent source audit |
+| `data/raw/` | Local source extracts (not tracked in Git) |
+| `data/processed/` | Generated NYC collision fact, contiguous calendar, and independent source audit (not tracked in Git) |
 | `src/` and `tests/` | Pipeline, audit, Power BI source authoring and validation, and automated tests |
 | `powerbi/` | Final portfolio PBIX and reusable JSON theme |
 | `powerbi/source/` | Editable PBIP, PBIR report and assets, TMDL semantic model, and DAX control query |
 | `screenshots/` | Power BI Desktop report captures |
-| `_Archive/` | Byte-for-byte copies of the original reports, theme, raw inputs, and intermediate Desktop exports |
+| `_Archive/` | Local historical reports, theme, raw inputs, and intermediate Desktop exports (not tracked in Git) |
